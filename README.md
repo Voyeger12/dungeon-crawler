@@ -1,11 +1,11 @@
-# Rune Deep
+# Runedeep: Beneath the Broken Crown
 
-**Rune Deep** ist ein direkt spielbarer 2D-Top-down-Dungeon-Brawler für den Browser. Jeder Durchlauf erzeugt eine neue Raumfolge aus Kampf-, Elite-, Schatz-, Rast- und Bossräumen. Der Runenträger kämpft mit einer kurzen Schwertkombo, weicht per Dash aus, sammelt Relikte und stellt sich am Ende dem zweiphasigen Runenwächter.
+**Runedeep** ist ein 2D-Top-down-Dungeon-Brawler für den Browser. Jeder Durchlauf erzeugt eine neue Raumfolge aus Kampf-, Elite-, Schatz-, Rast- und Bossräumen sowie einem Händlerraum. Der Runenträger kämpft mit einer kurzen Schwertkombo, weicht per Dash aus, sammelt Relikte und stellt sich am Ende dem zweiphasigen Runenwächter.
 
 ## Technologie
 
 - **TypeScript 5** für typsichere Spiellogik
-- **HTML5 Canvas 2D** für den deterministischen, zeitbasierten Game-Loop
+- **HTML5 Canvas 2D** für das Rendering im zeitbasierten Game-Loop
 - **HTML/CSS** für zugängliche Menüs, HUD und Overlays
 - **Vite 6** als Entwicklungsserver und Produktions-Bundler
 - **Web Audio API** für lokal dekodierte Musikmaster, dynamische Crossfades, Fanfaren und Soundeffekte
@@ -19,7 +19,7 @@ Die eigene Canvas-Engine hält die Produktion klein, offline-freundlich und unab
 - npm 10 oder neuer
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -41,6 +41,15 @@ npm run preview
 
 Der Build wird in `dist/` erzeugt. `npm run build` führt zuerst die strikte TypeScript-Prüfung und danach den Vite-Build aus.
 
+## Prüfungen
+
+```bash
+npm run check
+npm test
+```
+
+`npm run check` prüft die TypeScript-Typen. `npm test` startet die Skripte in [`tests/`](tests/), unter anderem zu Audio, Karte, Händler, Runenangeboten und Endbildschirm.
+
 ## Steuerung
 
 | Eingabe | Aktion |
@@ -49,7 +58,7 @@ Der Build wird in `dist/` erzeugt. `npm run build` führt zuerst die strikte Typ
 | Maus | Zielen |
 | Linksklick / `Leertaste` | Schwertangriff |
 | `Shift` | Dash mit kurzen Unverwundbarkeitsframes |
-| `E` | Truhe öffnen / an Runenkreis rasten |
+| `E` | Truhe öffnen, an Runenkreis rasten oder mit Lydia handeln |
 | `Q` | Heiltrank verwenden |
 | `C` / `I` | Charakterkodex mit Werten, Runensegen und Relikten |
 | `M` | Große Dungeonkarte |
@@ -67,13 +76,14 @@ Die Seite verhindert Scrollen durch Spieltasten. Diagonalbewegung wird normalisi
 - Dash-Abklingzeit, Unverwundbarkeit, Treffer-I-Frames, Rüstung und Heiltränke
 - Transaktionale Level-up-Zeremonie mit Fanfare, sicherer Eingabesperre und drei klaren Runentafeln pro Stufe
 - Gold, Heilung, Tränke, Schlüssel, temporäre Buffs, zerstörbare Kisten und acht seltene Relikte
+- Lydias Schmiede bietet Ausrüstung und Verbrauchsgüter gegen Gold und zeigt beim Einkauf Wertevergleiche für Ausrüstung.
 - Schatz- und Rastraum, Fallen mit visueller Aktivierung, atmosphärische Fackelbeleuchtung sowie lokale Boden-, Mauer-, Truhen-, Schrein- und Hindernisgrafiken
 - Adaptiver Reliquienschrein-Rahmen mit echten lokalen Holz-, Eisen-, Leder- und Pergamentmaterialien, freigestellten Schmiedebeschlägen und lesbarem `M`-Kartenhinweis
 - Klar getrennte Informationsebenen: dauerhafte Werte und Werkzeuge liegen außerhalb der Arena; Bossleben, Interaktionen, Warnungen und Trefferfeedback bleiben in der Spielwelt
 - Start-, Pause-, Charakterkodex-, Karten-, Level-up-, Sieg- und Niederlagenbildschirm mit Tastatur-Fokusführung
 - Feste logische 960×540-Spielwelt mit DPR-scharfem Backbuffer, automatischer Anpassung, 720p/900p/1080p/1440p-Presets, Vollbild und vier UI-Größen
 - Optionale kontextabhängige Spielhinweise mit gespeichertem Fortschritt und Reset in den Einstellungen
-- Zwei lokal gestreamte nordisch-mittelalterliche Musikmaster für Erkundung und Kampf mit kontinuierlichen Loops, 2,2-Sekunden-Crossfades, Level-up-Ducking und prozeduralem Fallback
+- Fünf lokale Musikstücke für Menü, Übergang, Erkundung, Kampf und Boss mit Crossfades, Level-up-Ducking und prozeduralem Fallback
 - Separate Musik- und Effektlautstärken, Stummschaltung, deaktivierbare Erschütterung und reduzierte Effekte
 - Robuste lokale Speicherung mit validierten Standardwerten und versioniertem Speicherschlüssel
 
